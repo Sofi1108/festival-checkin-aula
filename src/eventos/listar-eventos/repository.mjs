@@ -1,5 +1,7 @@
 import { ScanCommand } from 'dynamodb-toolbox/table/actions/scan';
 import { MODELO_EVENTO } from '../models/evento.model.mjs';
+import { MODELO_MEDIDAS, MODELO_PROGRAMAS } from '../models/incidencia-programa';
+import { EntityRepository } from 'dynamodb-toolbox';
 
 const EVENTOS_POR_PAGINA = 25;
 
@@ -20,3 +22,5 @@ export async function listarEventosRepository(cursor) {
     siguienteCursor: LastEvaluatedKey ? String(LastEvaluatedKey.EVENT_ID) : null
   };
 }
+
+
