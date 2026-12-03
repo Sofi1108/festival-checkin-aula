@@ -49,6 +49,24 @@ functions:
       - httpApi:
           method: POST
           path: /obras
+  crearIncidencia:
+    handler: src/eventos/crear-incidencia/handler.handler
+    events:
+      - httpApi:
+          method: POST
+          path: /incidencias
+    crearMedidas:
+      handler: src/eventos/crear-medidas-correctivas/handler.handler
+      events:
+      - httpApi:
+          method: POST
+          path: /medidas
+    crearPrograma:
+      handler: src/eventos/crear-programa/handler.handler
+      events:
+      - httpApi:
+          method: POST
+          path: /programas
   salud:
     handler: src/salud/handler.handler
     events:
@@ -76,6 +94,27 @@ functions:
       - httpApi:
           method: GET
           path: /events
+    listarIncidencias:
+    name: ${self:service}-${self:provider.stage}-listarIncidencias
+    handler: src/eventos/listar-incidencias/handler.handler
+    events:
+      - httpApi:
+          method: GET
+          path: /incidencias
+    listarMedidasCorrectivas:
+    name: ${self:service}-${self:provider.stage}-listarMedidasCorrectivas
+    handler: src/eventos/listar-medidas-correctivas/handler.handler
+    events:
+      - httpApi:
+          method: GET
+          path: /medidas        
+    listarProgramas:
+    name: ${self:service}-${self:provider.stage}-listarProgramas
+    handler: src/eventos/listar-programas/handler.handler
+    events:
+      - httpApi:
+          method: GET
+          path: /programas     
   crearUsuario:
     name: ${self:service}-${self:provider.stage}-crearUsuario
     handler: src/usuarios/crear-usuario/handler.handler
@@ -98,6 +137,12 @@ functions:
       - httpApi:
           method: POST
           path: /events/{eventId}/registrations/{userId}
+  modificarIncidencia:
+    handler: src/eventos/modificar-incidencia/handler.handler
+    events:
+      - httpApi:
+          method: PATCH
+          path: /incidencias/{incidenciasId}/prioridad
 
 resources:
   Resources:
