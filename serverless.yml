@@ -44,25 +44,25 @@ package:
 
 functions:
   crearObra:
-    handler: src/eventos/crear-obra/handler.handler
+    handler: src/events/crear-obra/handler.handler
     events:
       - httpApi:
           method: POST
           path: /obras
   crearIncidencia:
-    handler: src/eventos/crear-incidencia/handler.handler
+    handler: src/events/crear-incidencia/handler.handler
     events:
       - httpApi:
           method: POST
           path: /incidencias
     crearMedidas:
-      handler: src/eventos/crear-medidas-correctivas/handler.handler
+      handler: src/events/crear-medidas-correctivas/handler.handler
       events:
       - httpApi:
           method: POST
           path: /medidas
     crearPrograma:
-      handler: src/eventos/crear-programa/handler.handler
+      handler: src/events/crear-programa/handler.handler
       events:
       - httpApi:
           method: POST
@@ -75,42 +75,42 @@ functions:
           path: /salud
   crearEvento:
     name: ${self:service}-${self:provider.stage}-crearEvento
-    handler: src/eventos/crear-evento/handler.handler
+    handler: src/events/crear-evento/handler.handler
     events:
       - httpApi:
           method: POST
           path: /events
   buscarEvento:
     name: ${self:service}-${self:provider.stage}-buscarEvento
-    handler: src/eventos/buscar-evento/handler.buscarEventoHandler
+    handler: src/events/buscar-evento/handler.buscarEventoHandler
     events:
       - httpApi:
           method: GET
           path: /events/{eventId}
   listarEventos:
     name: ${self:service}-${self:provider.stage}-listarEventos
-    handler: src/eventos/listar-eventos/handler.listarEventosHandler
+    handler: src/events/listar-eventos/handler.listarEventosHandler
     events:
       - httpApi:
           method: GET
           path: /events
     listarIncidencias:
     name: ${self:service}-${self:provider.stage}-listarIncidencias
-    handler: src/eventos/listar-incidencias/handler.handler
+    handler: src/events/listar-incidencias/handler.handler
     events:
       - httpApi:
           method: GET
           path: /incidencias
     listarMedidasCorrectivas:
     name: ${self:service}-${self:provider.stage}-listarMedidasCorrectivas
-    handler: src/eventos/listar-medidas-correctivas/handler.handler
+    handler: src/events/listar-medidas-correctivas/handler.handler
     events:
       - httpApi:
           method: GET
           path: /medidas        
     listarProgramas:
     name: ${self:service}-${self:provider.stage}-listarProgramas
-    handler: src/eventos/listar-programas/handler.handler
+    handler: src/events/listar-programas/handler.handler
     events:
       - httpApi:
           method: GET
@@ -144,7 +144,7 @@ functions:
           method: POST
           path: /events/{eventId}/registrations/{userId}
   modificarIncidencia:
-    handler: src/eventos/modificar-incidencia/handler.handler
+    handler: src/events/modificar-incidencia/handler.handler
     events:
       - httpApi:
           method: PATCH
