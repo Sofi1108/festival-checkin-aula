@@ -128,6 +128,12 @@ functions:
       - httpApi:
           method: GET
           path: /events/{eventId}/registrations/{userId}
+  consultarRelacion:
+    handler: src/eventos/consultar-relacion/handler.handler
+    events:
+      - httpApi:
+          method: GET
+          path: /programa/{programaId}/incidencias/{incidenciaId}
   inscribirUsuario:
     handler: src/inscripciones/inscribir-usuario/handler.handler
     events:
